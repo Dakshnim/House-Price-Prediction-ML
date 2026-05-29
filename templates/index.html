@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House Price Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="page">
+        <header class="header">
+            <p class="eyebrow">Machine Learning</p>
+            <h1>House Price Prediction</h1>
+            <p class="subtitle">
+                Estimate sale price using living area, bedrooms, and bathrooms.
+            </p>
+        </header>
+
+        <section class="card">
+            <form method="POST" action="/" class="form">
+                <div class="field">
+                    <label for="area">Area (sq ft)</label>
+                    <input
+                        type="number"
+                        id="area"
+                        name="area"
+                        min="1"
+                        step="1"
+                        placeholder="e.g. 1500"
+                        value="{{ area }}"
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="bedrooms">Number of Bedrooms</label>
+                    <input
+                        type="number"
+                        id="bedrooms"
+                        name="bedrooms"
+                        min="0"
+                        step="1"
+                        placeholder="e.g. 3"
+                        value="{{ bedrooms }}"
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="bathrooms">Number of Bathrooms</label>
+                    <input
+                        type="number"
+                        id="bathrooms"
+                        name="bathrooms"
+                        min="0"
+                        step="1"
+                        placeholder="e.g. 2"
+                        value="{{ bathrooms }}"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="btn-predict">Predict Price</button>
+            </form>
+
+            {% if error_message %}
+            <div class="result result-error" role="alert">
+                <p>{{ error_message }}</p>
+            </div>
+            {% elif predicted_price is not none %}
+            <div class="result result-success">
+                <p class="result-label">Predicted House Price</p>
+                <p class="result-price">${{ "{:,.2f}".format(predicted_price) }}</p>
+            </div>
+            {% endif %}
+        </section>
+
+        <footer class="footer">
+            <p>Powered by Linear Regression &middot; Kaggle House Prices dataset</p>
+        </footer>
+    </main>
+</body>
+</html>
